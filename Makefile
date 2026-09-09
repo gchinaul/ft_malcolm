@@ -7,7 +7,10 @@ CFLAGS = -Wall -Werror -Wextra
 
 SRCS = \
 			 main.c \
-			 utils.c
+			 utils.c \
+			 parse.c \
+			 iface.c \
+			 arp.c
 
 OBJS = $(SRCS:.c=.o)
 
