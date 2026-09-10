@@ -58,7 +58,10 @@
   ERR(NO_IFACE,           "error get_iface() can't use user interface\n") \
   ERR(ERROR_SOCKET,       "error socket\n") \
   ERR(ERROR_RECV,         "error recvfrom() in wait_for_request()\n") \
-  ERR(ERROR_SEND,         "error sendto() in send_reply()\n")
+  ERR(ERROR_SEND,         "error sendto() in send_reply()\n") \
+  ERR(ERROR_GETIFADDRS,   "error getifaddrs() syscall ?\n") \
+  ERR(ERROR_NO_IFACE,     "error no interface UP/RUNNING no-lo\n") \
+  ERR(ERROR_IFACE_INDEX,  "error if_nametoindex() send 0 (bad) for interface\n") \
 
 #define ERR(msg, name) name,
 
