@@ -4,7 +4,7 @@
 
 #include "../ft_malcolm.h"
 
-t_error
+t_error_list
 arp_send(int socket, t_iface *iface, t_arp_frame *packet) {
 
   struct sockaddr_ll  saddr;
@@ -15,11 +15,11 @@ arp_send(int socket, t_iface *iface, t_arp_frame *packet) {
   saddr.sll_halen = 6;
   mac_copy(saddr.sll_addr, packet->eth_dhost);
 
-  if (sendto(sock, packet, sizeof(*packet), 0,
-             (struct sockaddr *)&addr, sizeof(saddr)) < 0) {
+  if (sendto(socket, packet, sizeof(*packet), 0,
+             (struct sockaddr *)&saddr, sizeof(saddr)) < 0) {
 
     return (ERROR_SEND);
   }
 
-  return (ERROR_NONE);
+  return (ERROR_COUNT);
 }

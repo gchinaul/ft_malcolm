@@ -7,9 +7,12 @@ CFLAGS = -Wall -Werror -Wextra
 
 SRCS = \
 			 main.c \
-			 utils.c \
-			 parse.c \
-			 iface.c \
+			 utils/mac_copy.c \
+			 utils/mac_print.c \
+			 parse/resolve_ip.c \
+			 parse/resolve_mac.c \
+			 parse/parse_args.c \
+			 iface/get_iface.c \
 			 arp/arp_build.c \
 			 arp/arp_send.c \
 			 arp/arp_wait_request.c

@@ -9,7 +9,7 @@
  * request with ARP,blocking if dont have the IP.
  * target it's option for send request.
  */
-int
+t_error_list
 arp_wait_request(int socket, t_args *args) {
 
   t_arp_frame   frame;
@@ -25,19 +25,26 @@ arp_wait_request(int socket, t_args *args) {
       return (ERROR_RECV);
     }
 
-    if (size_t)now < sizeof(frame)) {
+    if ((size_t)now < sizeof(frame)) {
       continue;
     }
 
-    if (ntohs(frame.ar_op) != ARP_REQUEST || frame.arg_tpa != args->src_ip) {
+    if (ntohs(frame.ar_op) != ARP_REQUEST || frame.arp_tpa != args->src_ip) {
       continue;
     }
 
     printf("mac address of request: ");
     mac_print(frame.arp_sha);
-    printf("\n IP address of request: %s\n",
-           inet_ntoa(*(struct in_addr *)&frame.arp_tpa), nthos(frame.eth_type));
 
-    return (ERROR_NONE);
+    printf("\n IP address of request: %s\n",
+           inet_ntoa(*(struct in_addr *)&frame.arp_tpa));
+
+    if (args->verbose) {
+
+      printf("Verbose target IP requested: %s, ethertype: 0x%04x\n", 
+            inet_ntoa(*(struct in_addr *)&frame.arp_tpa), ntohs(frame.eth_type));
+    }
+
+    return (ERROR_COUNT);
   }
 }

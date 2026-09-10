@@ -55,7 +55,7 @@
   ERR(ERROR_USAGE,        "error bad number / format arg\n") \
   ERR(ERROR_INVALID_IP,   "error resolve_ip()\n") \
   ERR(ERROR_INVALID_MAC,  "error parse_map()\n") \
-  ERR(NO_IFACE,           "error get_iface() can't use user interface\n") \
+  ERR(ERROR_NO_IFACE,           "error get_iface() can't use user interface\n") \
   ERR(ERROR_SOCKET,       "error socket\n") \
   ERR(ERROR_RECV,         "error recvfrom() in wait_for_request()\n") \
   ERR(ERROR_SEND,         "error sendto() in send_reply()\n") \
@@ -67,7 +67,7 @@
 typedef enum {
 
   ERROR_LIST
-  ERROR_ERROR
+  ERROR_COUNT
 } t_error_list;
 
 #undef ERR
@@ -104,5 +104,22 @@ typedef struct s_iface
   int     index;
   uint8_t mac[6];
 } t_iface;
+
+/* parse.c */
+t_error_list	parse_args(int ac, char **av, t_args *args);
+int				parse_mac(const char *str, uint8_t *out);
+in_addr_t		resolve_ip(const char *str);
+ 
+/* utils.c */
+void			mac_copy(uint8_t *dst, const uint8_t *src);
+void			mac_print(const uint8_t *mac);
+ 
+/* iface.c */
+t_error_list	get_iface(t_iface *iface);
+ 
+/* arp.c */
+void			arp_build(t_args *args, t_iface *iface, t_arp_frame *packet);
+t_error_list	arp_wait_request(int socket, t_args *args);
+t_error_list	arp_send(int sock, t_iface *iface, t_arp_frame *packet);
 
 #endif
