@@ -60,15 +60,14 @@
   ERR(ERROR_RECV,         "error recvfrom() in wait_for_request()\n") \
   ERR(ERROR_SEND,         "error sendto() in send_reply()\n") \
   ERR(ERROR_GETIFADDRS,   "error getifaddrs() syscall ?\n") \
-  ERR(ERROR_NO_IFACE,     "error no interface UP/RUNNING no-lo\n") \
   ERR(ERROR_IFACE_INDEX,  "error if_nametoindex() send 0 (bad) for interface\n") \
 
-#define ERR(msg, name) name,
+#define ERR(name, msg) name,
 
 typedef enum {
 
   ERROR_LIST
-  ERROR_NONE
+  ERROR_ERROR
 } t_error_list;
 
 #undef ERR
@@ -76,7 +75,7 @@ typedef enum {
 typedef struct s_args
 {
   in_addr_t   src_ip;
-  uint8_t     src_map[6];
+  uint8_t     src_mac[6];
   in_addr_t   trg_ip;
   uint8_t     trg_mac[6];
   bool        verbose;
