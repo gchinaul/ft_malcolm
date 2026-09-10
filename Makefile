@@ -10,7 +10,9 @@ SRCS = \
 			 utils.c \
 			 parse.c \
 			 iface.c \
-			 arp.c
+			 arp/arp_build.c \
+			 arp/arp_send.c \
+			 arp/arp_wait_request.c
 
 OBJS = $(SRCS:.c=.o)
 
