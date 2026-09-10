@@ -9,17 +9,17 @@
 const char*
 malcolm_error(t_error_list error) {
 
-  #define ERR(name, msg) msg
+  #define ERR(name, msg) msg,
 
-    static char *sms[] = {
+    static const char *const sms[] = {
 
       ERROR_LIST
-      ERROR_NONE
+      ERROR_ERROR
     };
 
   #undef ERR
 
-  if (error < 0 || error > ERROR_NONE) {
+  if (error < 0 || error > ERROR_ERROR) {
 
     return ("it's not ok to create error with error. seriously");
   }
