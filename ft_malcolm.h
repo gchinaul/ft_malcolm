@@ -105,19 +105,19 @@ typedef struct s_iface
   uint8_t mac[6];
 } t_iface;
 
-/* parse.c */
+/* parse */
 t_error_list	parse_args(int ac, char **av, t_args *args);
 int				parse_mac(const char *str, uint8_t *out);
 in_addr_t		resolve_ip(const char *str);
  
-/* utils.c */
+/* utils */
 void			mac_copy(uint8_t *dst, const uint8_t *src);
 void			mac_print(const uint8_t *mac);
  
-/* iface.c */
+/* iface */
 t_error_list	get_iface(t_iface *iface);
  
-/* arp.c */
+/* arp */
 void			arp_build(t_args *args, t_iface *iface, t_arp_frame *packet);
 t_error_list	arp_wait_request(int socket, t_args *args);
 t_error_list	arp_send(int sock, t_iface *iface, t_arp_frame *packet);

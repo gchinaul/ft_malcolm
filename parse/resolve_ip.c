@@ -33,6 +33,12 @@ resolve_ip(const char *str) {
   in_addr_t       ip;
   unsigned long   now;
 
+  ip = inet_addr(str);
+  if (ip != INADDR_NONE || !strcmp(str, "255.255.255.255")) {
+
+    return (ip);
+  }
+
   if (looks_numeric(str)) {
 
     now = strtoul(str, NULL, 10);
@@ -40,19 +46,14 @@ resolve_ip(const char *str) {
 
       return (htonl((in_addr_t)now));
     }
+  }
 
-    ip = inet_addr(str);
-    if (ip != INADDR_NONE || !strcmp(str, "255.255.255.255")) {
+  host = gethostbyname(str);
+  if (host && host->h_addrtype == AF_INET) {
 
-      return (ip);
-    }
-
-    host = gethostbyname(str);
-    if (host && host->h_addrtype == AF_INET) {
-
-      return (*(in_addr_t *)host->h_addr);
-    }
+    return (*(in_addr_t *)host->h_addr);
   }
 
   return (INADDR_NONE);
 }
+

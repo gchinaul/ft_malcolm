@@ -12,14 +12,13 @@ static void
 sig_handler(int sig) {
 
   (void)sig;
-
+  
   if (g_sock != -1)
     close(g_sock);
 
-  printf("exit\n");
+  printf("stop\n");
   exit(0);
 }
-
 
 static const char*
 malcolm_error(t_error_list error) {
@@ -33,7 +32,7 @@ malcolm_error(t_error_list error) {
 
   #undef ERR
 
-  if (error < 0 || error > ERROR_COUNT) {
+  if (error < 0 || error >= ERROR_COUNT) {
 
     return ("it's not ok to create error with error. seriously");
   }
@@ -45,6 +44,11 @@ static int
 fail(t_error_list code) {
 
   fprintf(stderr, "ft_malcolm: %s", malcolm_error(code));
+
+  if (code == ERROR_USAGE) {
+    fprintf(stderr, "%s", ARG_USE);
+  }
+
   return (1);
 }
 
